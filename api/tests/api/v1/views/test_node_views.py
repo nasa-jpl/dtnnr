@@ -3579,6 +3579,21 @@ def test_create_induct_ip(client: TestClient[Litestar], cl_protocol: ClProtocol)
     )
 
 
+@pytest.mark.parametrize('port', [{}, {'port_number': None}])
+def test_create_induct_ip_without_port(
+    client: TestClient[Litestar], node: Node, port: dict
+):
+    dest = node.host.destinations[0]
+    response = client.post(
+        f'{path_prefix}/{node.node_id}/inducts',
+        json={'duct_name': {'destination_id': dest.destination_id, **port}},
+    )
+    assert response.status_code == 201
+    duct_name = response.json()['duct_name']
+    assert duct_name['value'] == process_destination_value(dest)
+    assert duct_name['port_number'] is None
+
+
 def test_create_induct_defaults(client: TestClient[Litestar], node: Node):
     for response in [
         client.post(f'{path_prefix}/{node.node_id}/inducts'),
