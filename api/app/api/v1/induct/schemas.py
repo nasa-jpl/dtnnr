@@ -188,10 +188,9 @@ def process_duct_name(induct: Induct) -> DuctNameResponseBase | DuctNameIpSchema
     duct_name = induct.duct_name
     if duct_name is None:
         if induct.induct_ip is not None and induct.induct_ip.destination is not None:
-            duct_name_str = process_destination_value(induct.induct_ip.destination)
+            duct_name = process_destination_value(induct.induct_ip.destination)
             if induct.induct_ip.port_number is not None:
-                duct_name_str += f':{induct.induct_ip.port_number}'
-                duct_name = duct_name_str
+                duct_name += f':{induct.induct_ip.port_number}'
         elif induct.cli_command == 'bsspcli':
             # ION 4.1.4-b.2 doesn't support allocator_id.node_number for
             # bsspcli/o yet. Regardless, this value is still correct, but ugly.
